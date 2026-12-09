@@ -24,6 +24,30 @@
           "value": "若可加性成立，乘积态的魔性便可由两个规模较小的优化问题求得。本题检验在整个寄存器的稳定子态集合上优化，能否降低联合态的魔性。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite branches include (1/2, 1/2) and (2, 1). The α = 1 divergence branch is outside the challenge. The α → 0 and α → ∞ monotones are separately defined pointwise limits in Section 2. Rank-deficient references are handled by the support guard.",
+        "correspondence": {
+          "conclusion": "The magic of the tensor product equals the sum of the two marginal magic values, all at identical parameters.",
+          "correspondence": "The frozen README specifies the domain, the support-guarded trace formula and the complete variational equality. Target.lean quantifies over the same choices and encodes them using the computational bases and EReal.",
+          "definitions": "Section 2 defines density and stabilizer states, the forward divergence in Eq. (2), and its optimized monotone in Eq. (10). The joint register uses the same Clifford-generated convex hull construction.",
+          "hypotheses": "Both real parameters lie in the finite DPI region on the absolute-value boundary. Two natural-number sizes are independently two or three, and both input matrices are positive semidefinite with trace one.",
+          "reviewer": "site-review-ALGH36SL2Qiom-y8zKP_tSBuCpbvQnXbNwrRI5zn-n0",
+          "scope": "This is the pairwise universal equality posed in Section 5. Section 10 separately discusses an extension to arbitrary numbers of factors via two open questions about stabilizer alignment.",
+          "source_statement": "The closing paragraph of Section 5 on p. 12 asks whether the boundary α–z Rényi relative entropies of magic are additive for all two- and three-qubit states. The same claim is marked conjectural in Table 1 on p. 7."
+        },
+        "dependencies": "The target imports Mathlib and defines the stabilizer hull, support test, matrix functional calculus, tensor product and extended-real infimum. The separately fixed TrureTuring declaration is a citation for a proof submission.",
+        "domains": "The parameter domain is real and finite, the size domain is {2, 3} for each factor, and the states are complex density matrices in the corresponding computational bases.",
+        "evidence": {
+          "audit_sha256": "aa02d2ebdb1caeb938cf154cf4ffeefbc388508de0819f4e4fac453ec42d5cdf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0745d68d8d78b96df7723e08e23a2daa148eb882c19b65e495a5e5289abca983"
+        },
+        "nonvacuity": "Both parameter branches have instances, and the vacuum state and the maximally mixed state are density matrices on every eligible register.",
+        "preparer": "site-publication-d633b520b4f429d25d65223160d4cec14051d45c",
+        "reviewer": "site-review-ALGH36SL2Qiom-y8zKP_tSBuCpbvQnXbNwrRI5zn-n0",
+        "source_sha256": "3138a69379c9d82248c7c707892d71ebd65ab24da3a2a0866b9aa4fc277355c6",
+        "target_digest": "a063592d782e17e75dcee21ed971bdd565772cc9a6054e414d9748210b52214d"
+      },
       "source": {
         "authors": [
           "Roberto Rubboli",
@@ -36,7 +60,7 @@
         "revision": "d633b520b4f429d25d65223160d4cec14051d45c",
         "sha256": "3138a69379c9d82248c7c707892d71ebd65ab24da3a2a0866b9aa4fc277355c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a063592d782e17e75dcee21ed971bdd565772cc9a6054e414d9748210b52214d"
     }
   }
