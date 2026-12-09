@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221226-0ECE-RenyiBoundaryMagicAdditivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real parameter pair $(\\alpha,z)$ in the data-processing region $\\mathcal D$ with $\\lvert(1-\\alpha)/z\\rvert=1$, choose the two register sizes $n,m\\in\\{2,3\\}$ independently. Let $\\rho$ be any $n$-qubit density matrix and $\\omega$ any $m$-qubit density matrix. For a $k$-qubit state $\\eta$, define its $\\alpha$–$z$ Rényi relative entropy of magic by\n\n$$\n\\mathcal M_{\\alpha,z}(\\eta)=\\inf_{\\sigma\\in\\overline{\\mathcal S}_k}D_{\\alpha,z}(\\eta\\Vert\\sigma),\n$$\n\nwhere $\\overline{\\mathcal S}_k$ is the full convex hull of pure $k$-qubit stabilizer density matrices. Does the following equality hold for every such choice?\n\n$$\n\\mathcal M_{\\alpha,z}(\\rho\\otimes\\omega)=\\mathcal M_{\\alpha,z}(\\rho)+\\mathcal M_{\\alpha,z}(\\omega).\n$$",
+          "title": "Rubboli–Takagi–Tomamichel conjecture on boundary α–z Rényi magic additivity for two- and three-qubit states",
+          "value": "Additivity would let one compute the magic of a product from two smaller optimizations. The question tests whether optimizing over the stabilizer states on the full register can lower the joint value."
+        },
+        "zh": {
+          "statement": "对数据处理区域 $\\mathcal D$ 内每组满足 $\\lvert(1-\\alpha)/z\\rvert=1$ 的实参数 $(\\alpha,z)$，独立选取两个寄存器的量子比特数 $n,m\\in\\{2,3\\}$。令 $\\rho$ 为任意 $n$ 量子比特密度矩阵，$\\omega$ 为任意 $m$ 量子比特密度矩阵。对 $k$ 量子比特态 $\\eta$，定义它的 $\\alpha$–$z$ Rényi 魔性相对熵为\n\n$$\n\\mathcal M_{\\alpha,z}(\\eta)=\\inf_{\\sigma\\in\\overline{\\mathcal S}_k}D_{\\alpha,z}(\\eta\\Vert\\sigma),\n$$\n\n其中 $\\overline{\\mathcal S}_k$ 为所有 $k$ 量子比特纯稳定子态密度矩阵的凸包。对上述任意选择，下式是否都成立？\n\n$$\n\\mathcal M_{\\alpha,z}(\\rho\\otimes\\omega)=\\mathcal M_{\\alpha,z}(\\rho)+\\mathcal M_{\\alpha,z}(\\omega).\n$$",
+          "title": "Rubboli–Takagi–Tomamichel 二与三量子比特态的边界 α–z Rényi 魔性可加性猜想",
+          "value": "若可加性成立，乘积态的魔性便可由两个规模较小的优化问题求得。本题检验在整个寄存器的稳定子态集合上优化，能否降低联合态的魔性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roberto Rubboli",
+          "Ryuji Takagi",
+          "Marco Tomamichel"
+        ],
+        "locator": "arXiv:2307.08258v4, §5, p. 12, final paragraph. See also Table 1 (p. 7) and §10 (pp. 23–24). Definitions are in §2 (pp. 3–6), especially Eqs. (2) and (10).",
+        "path": "README.md",
+        "prior_credit": "Roberto Rubboli, Ryuji Takagi and Marco Tomamichel posed the open question in §5 of the 2024 paper. Their Theorem 4 proves additivity on a subclass. The TrureTuring team refutes the full conjecture at the permitted parameter pair (2, 1), using a three-qubit state and its entrywise conjugate, in D5.S3.Quantum.Magic.RenyiBoundaryMagicAdditivityRefutation.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "d633b520b4f429d25d65223160d4cec14051d45c",
+        "sha256": "3138a69379c9d82248c7c707892d71ebd65ab24da3a2a0866b9aa4fc277355c6"
+      },
+      "state": "preparing",
+      "target_digest": "a063592d782e17e75dcee21ed971bdd565772cc9a6054e414d9748210b52214d"
+    }
+  }
 }
