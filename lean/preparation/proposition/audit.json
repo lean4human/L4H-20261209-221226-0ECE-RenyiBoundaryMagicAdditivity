@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The points (1/2, 1/2) and (2, 1) are included. The line α = 1 fails the boundary equality and Section 2 treats α → 0 and α → ∞ as limits.",
+      "clause": "boundary-parameters",
+      "conclusion": "Intersecting the DPI ranges with the equality gives exactly z = 1 − α for 0 < α ≤ 1/2 and z = α − 1 for α ≥ 2.",
+      "definitions": "The positive z requirement and the four DPI cases reproduce the finite parameter region in Section 2 and Figure 1.",
+      "dependencies": "The boundary calculation uses the three ranges on p. 4 and the α = 1 convention on pp. 5–6 of arXiv:2307.08258v4.",
+      "hypotheses": "Both DPI membership and the absolute-value equality are required. Positivity of z makes the quotient well defined.",
+      "nonvacuity": "The point (2, 1) satisfies both antecedents, as does (1/2, 1/2) on the other branch.",
+      "quantifiers": "The universal quantifier ranges over two real variables, with both DPI and the boundary equality in the antecedent.",
+      "scope_and_credit": "This is the finite real-parameter region for Rubboli, Takagi and Tomamichel’s Section 5 question, p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible sizes include mixed pairs (2, 3) and (3, 2), and rank-deficient density matrices are in scope.",
+      "clause": "subsystems-and-density",
+      "conclusion": "The additivity equality is tested on all four ordered size choices and all density matrices on the selected registers.",
+      "definitions": "Bits indexes the computational basis by n binary entries. IsState is positive semidefiniteness and complex trace equal to one.",
+      "dependencies": "This uses the unit-trace positive-operator convention in Section 2, p. 3, and the finite computational basis.",
+      "hypotheses": "Each size belongs to {2, 3} and each factor is a density matrix. Rank and purity are unrestricted.",
+      "nonvacuity": "For each size the vacuum projector is positive semidefinite and has trace one, so the state domains are inhabited.",
+      "quantifiers": "For each parameter pair, two independent size choices precede the universal quantification over both input matrices.",
+      "scope_and_credit": "Section 5 asks about all two- and three-qubit states. The Section 10 conclusion refers to any number of any such states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty gate product gives the vacuum projector. On the joint register Clifford gates may address qubits across the factor split.",
+      "clause": "stabilizer-convex-hull",
+      "conclusion": "PureStabilizer contains the conjugated vacuum projectors, and stabilizerStates takes the full real convex hull of those projectors.",
+      "definitions": "Gates are local Hadamard, phase and CNOT. Closure under products of the generators and adjoints gives their group action on the vacuum projector.",
+      "dependencies": "The construction uses matrix adjoints, submonoid closure and real convexHull to implement the free set in Section 2, p. 3.",
+      "hypotheses": "The vacuum projector is the all-zero state. Orthogonality of computational basis states and unitarity of the gates preserve positive trace-one states.",
+      "nonvacuity": "The identity circuit contributes a free projector, and a uniform mixture of computational basis projectors gives a full-rank free reference.",
+      "quantifiers": "The Clifford orbit and its convex hull are formed for each register size. Each gate may act on the specified qubit or ordered distinct pair.",
+      "scope_and_credit": "The Clifford-generated pure states and their convex hull are the free states defined by the paper’s authors in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular reference can qualify via support inclusion. On the α ≥ 2 branch, a full-rank input requires a full-rank reference.",
+      "clause": "support-conditions",
+      "conclusion": "The stated disjunction selects the finite trace expression. Failure of both disjuncts selects the top element of EReal.",
+      "definitions": "For positive semidefinite matrices, nonorthogonal supports mean their product is nonzero. SupportLE says ker σ is contained in ker ρ.",
+      "dependencies": "This comparison uses the positive semidefinite domain, the reverse relation on kernels and the support guard in Eq. (2).",
+      "hypotheses": "The α < 1 condition belongs to the nonorthogonality disjunct. Support inclusion, with the input support on the left, is the other disjunct.",
+      "nonvacuity": "A full-rank free reference contains the support of every input. Orthogonal rank-one states give examples of the infinite branch.",
+      "quantifiers": "The branch condition is checked separately for each ordered input and candidate reference, at the fixed values of α and z.",
+      "scope_and_credit": "The support conventions come from Eq. (2), p. 4, and apply to the forward divergence with the resource state as first argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (2, 1) the middle exponent is −1 and the outer state exponents and the enclosing z power are all 1. The spectral inverse acts on the support.",
+      "clause": "forward-divergence",
+      "conclusion": "The finite quantity is log base two of Qaz divided by α − 1 and embedded in EReal, as in Eq. (2) with the paper’s base-two normalization.",
+      "definitions": "Qaz uses Hermitian spectral powers with the two equal outer powers of ρ, the middle power of σ, the outer z power and real trace in that order.",
+      "dependencies": "The expression uses Hermitian functional calculus and real logarithms. Equation (9) displays the base-two normalization via 2 to the power λ.",
+      "hypotheses": "Daz applies the support guard before the finite branch. The boundary and z > 0 force α ≠ 1, so α − 1 can divide the logarithm.",
+      "nonvacuity": "A full-rank reference gives a positive trace argument for each density matrix on either admissible branch.",
+      "quantifiers": "The divergence is evaluated at each eligible pair of real parameters and for each input and candidate on the same register.",
+      "scope_and_credit": "The formula is the forward α–z Rényi divergence of Section 2, Eq. (2), used by the magic optimization in Eq. (10).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition applies to each factor and the combined register. Divergence values equal to +∞ remain eligible in the infimum.",
+      "clause": "magic-infimum",
+      "conclusion": "The extended-real infimum is the magic monotone of Eq. (10). The manuscript denotes it by calligraphic M to distinguish it from D of two arguments.",
+      "definitions": "The Lean image set holds the forward extended-real divergences as the reference σ ranges over stabilizerStates.",
+      "dependencies": "The implementation depends on the stabilizer convex hull, Daz, the image of a set and sInf on the extended reals.",
+      "hypotheses": "The resource state occupies the first argument and the comparison state the second. The convex hull includes arbitrary free mixtures.",
+      "nonvacuity": "The convex hull is nonempty and contains the full-rank uniform mixture of basis projectors, which supplies a finite comparison value.",
+      "quantifiers": "For each input, the infimum ranges over the entire stabilizer convex hull in the dimension of its register.",
+      "scope_and_credit": "Section 2, Eq. (10), defines the forward magic monotone. The reversed optimization introduced in Section 6 is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The total number of qubits can be four, five or six. The joint free set permits Clifford gates across the tensor split.",
+      "clause": "joint-register",
+      "conclusion": "The joint magic call infers n + m as its register size and takes the infimum over the associated full stabilizer convex hull.",
+      "definitions": "The basis equivalence splits a bit string of length n + m into its first n and last m bits, which identifies the Kronecker product with the joint operator.",
+      "dependencies": "The construction uses Fin.appendEquiv, Kronecker product and submatrix reindexing, followed by the same Eq. (10) optimization.",
+      "hypotheses": "Both factors are density matrices, so their tensor product is positive semidefinite with trace equal to the product of the two unit traces.",
+      "nonvacuity": "A product of vacuum states already gives a joint state for each choice, and the joint free set contains a full-rank comparison.",
+      "quantifiers": "For every permitted size choice and every pair of input states, the tensor product belongs to the combined register.",
+      "scope_and_credit": "The use of the full joint free set follows from applying the paper’s Section 2 definition to the product state in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem on the depolarized subclass supplies a partial result. The point (2, 1) with two three-qubit factors is eligible for the universal statement.",
+      "clause": "universal-additivity",
+      "conclusion": "The tensor magic equals the sum of the two marginal magic values. This freezes the affirmative proposition underlying the question.",
+      "definitions": "Every term is the same forward magic monotone at the same α and z. Each term uses the free set of its own register.",
+      "dependencies": "The target combines the tensor and extended-real magic definitions. The registered result refutes its corresponding upstream claim.",
+      "hypotheses": "The only antecedents in the target are DPI, the boundary equality, size membership and the two density-matrix conditions.",
+      "nonvacuity": "Vacuum inputs give admissible instances, and the registered TrureTuring pair meets the same hypotheses and violates the equality.",
+      "quantifiers": "The equality is required for every parameter pair, for both independent size variables and for every admissible pair of density matrices.",
+      "scope_and_credit": "Rubboli, Takagi and Tomamichel pose the question in Section 5 and Table 1. The fixed TrureTuring result credits the later formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0745d68d8d78b96df7723e08e23a2daa148eb882c19b65e495a5e5289abca983",
+  "repository": "lean4human/L4H-20261209-221226-0ECE-RenyiBoundaryMagicAdditivity",
+  "reviewer_operation": "site-review-ALGH36SL2Qiom-y8zKP_tSBuCpbvQnXbNwrRI5zn-n0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5 on p. 12 and Table 1 on p. 7 fix the universal equality and its parameter and size scope. Section 2 on pp. 3–6 supplies the two density matrices, the stabilizer convex hull, the DPI region, the forward support-guarded divergence of Eq. (2) and the infimum of Eq. (10). The frozen statement carries all these obligations, including the full combined-register free set and the equality direction. Theorem 4 addresses a subclass and Section 10 records two separate questions on a route toward arbitrary products. The later disproof at an allowed pair of parameters and registers preserves the original question’s attribution.",
+  "source_digest": "3138a69379c9d82248c7c707892d71ebd65ab24da3a2a0866b9aa4fc277355c6",
+  "target_id": "proposition"
+}
